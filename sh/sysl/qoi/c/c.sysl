@@ -72,12 +72,12 @@ extern "sysl_qoi_max_encoded" max_encoded(w: u32, h: u32, channels: u8) -> usize
 
 // The fourteen header bytes, split into four scalars so that `qoi_desc` — a layout only the header
 // knows — never crosses. Answers 1 and fills them in, or 0 and touches nothing.
-extern "sysl_qoi_header" header(data: *u8, size: usize, w: *u32, h: *u32,
+extern "sysl_qoi_header" header(data: *const u8, size: usize, w: *u32, h: *u32,
                                 ch: *u8, cs: *u8) -> int
 
-extern "sysl_qoi_encode" encode(pixels: *u8, w: u32, h: u32, channels: u8, colorspace: u8,
+extern "sysl_qoi_encode" encode(pixels: *const u8, w: u32, h: u32, channels: u8, colorspace: u8,
                                 out: *u8, cap: usize, len: *usize) -> int
 
 // `channels` is 0 for whatever the image holds, or 3 or 4 to force it.
-extern "sysl_qoi_decode" decode(data: *u8, size: usize, channels: int,
+extern "sysl_qoi_decode" decode(data: *const u8, size: usize, channels: int,
                                 out: *u8, cap: usize, len: *usize) -> int
